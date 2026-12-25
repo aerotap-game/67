@@ -3,306 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>REELCUT — Production Studio</title>
-  
+    <title>REELCUT — Сценарии и суфлер</title>
     <style>
         :root {
-            --bg: #09090B;
-            --panel: #121215;
-            --panel-2: #18181C;
-            --line: #27272A;
-            --accent: #A3E635;
-            --text: #FAFAFA;
-            --muted: #A1A1AA;
-            --danger: #EF4444;
+            --bg: #FAFAFA;
+            --surface: #FFFFFF;
+            --subtle: #F4F4F5;
+            --text: #09090B;
+            --muted: #71717A;
+            --border: #E4E4E7;
+            --primary: #18181B;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-        body { background: var(--bg); color: var(--text); padding: 16px; max-width: 500px; margin: 0 auto; padding-bottom: 90px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); padding: 20px 16px 90px; max-width: 520px; margin: 0 auto; }
 
-        .topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
-        .logo { font-size: 16px; font-weight: 900; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; }
-        .logo-dot { width: 8px; height: 8px; background: var(--danger); border-radius: 50%; display: inline-block; }
-        .logo span { color: var(--accent); }
-        .credits-badge { background: var(--panel); border: 1px solid var(--line); padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
-        .credits-badge strong { color: var(--accent); }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .brand { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+        .plan-pill { font-size: 12px; font-weight: 500; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 5px 11px; border-radius: 99px; cursor: pointer; }
+        .plan-pill span { color: var(--text); font-weight: 600; }
 
-        .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin-bottom: 12px; }
-        .box-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 10px; display: block; }
+        .group { margin-bottom: 20px; }
+        .group-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: block; }
 
-        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .chip { background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); padding: 7px 11px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-        .chip.active { background: var(--accent); color: #09090B; border-color: var(--accent); font-weight: 700; }
+        .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pill { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.15s; }
+        .pill.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
 
-        .topic-input { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; color: var(--text); font-size: 13px; outline: none; }
-        .topic-input:focus { border-color: var(--accent); }
+        .input-field { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; font-size: 14px; color: var(--text); outline: none; transition: 0.15s; }
+        .input-field:focus { border-color: var(--primary); }
 
-        .gen-btn { width: 100%; background: var(--accent); color: #09090B; border: none; border-radius: 4px; padding: 14px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; margin-bottom: 16px; transition: 0.15s; }
-        .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-main { width: 100%; background: var(--primary); color: #FFF; border: none; border-radius: 8px; padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; }
+        .btn-main:active { opacity: 0.85; }
+        .btn-main:disabled { opacity: 0.5; }
 
-        /* Timeline Script Card */
-        .script-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .script-tag { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
-        .duration-tag { font-family: monospace; font-size: 12px; color: var(--muted); background: var(--panel-2); padding: 3px 7px; border-radius: 3px; border: 1px solid var(--line); }
+        .divider { height: 1px; background: var(--border); margin: 24px 0; }
 
-        .scene { border-left: 2px solid var(--line); padding-left: 12px; margin-bottom: 14px; }
-        .scene.hook { border-left-color: var(--accent); }
-        .scene:last-child { margin-bottom: 0; }
-        .timecode { font-family: monospace; font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
-        .scene-action { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-style: italic; }
-        .scene-speech { font-size: 14px; line-height: 1.45; color: var(--text); font-weight: 500; }
+        .result-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .result-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+        .time-badge { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-        .action-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 14px; }
-        .btn-outline { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 11px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .btn-rec { background: var(--text); border: none; color: #09090B; padding: 11px; border-radius: 4px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 10px; }
+        .card-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+        .card-note { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+        .card-body { font-size: 15px; line-height: 1.5; color: var(--text); font-weight: 400; }
 
-        /* Teleprompter Overlay */
-        .prompter { position: fixed; inset: 0; background: #000; z-index: 100; display: none; flex-direction: column; }
+        .bar-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+        /* Fullscreen Teleprompter */
+        .prompter { position: fixed; inset: 0; background: #09090B; color: #FAFAFA; z-index: 100; display: none; flex-direction: column; }
         .prompter.open { display: flex; }
-        .prompter-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #222; background: #0A0A0A; }
-        .prompter-guide { position: absolute; top: 38%; left: 0; right: 0; height: 2px; background: rgba(163, 230, 53, 0.35); pointer-events: none; }
-        .prompter-scroll { flex: 1; overflow-y: auto; padding: 38vh 20px 60vh; font-size: 28px; line-height: 1.5; font-weight: 700; color: #FFF; text-align: left; }
-        .prompter-controls { display: flex; gap: 8px; padding: 12px 16px; background: #0A0A0A; border-top: 1px solid #222; }
+        .prompter-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #27272A; }
+        .prompter-stage { position: relative; flex: 1; overflow: hidden; }
+        .focus-line { position: absolute; top: 32%; left: 16px; right: 16px; height: 48px; border-top: 1px solid rgba(255,255,255,0.18); border-bottom: 1px solid rgba(255,255,255,0.18); pointer-events: none; }
+        .prompter-track { padding: 34vh 24px 65vh; font-size: 28px; line-height: 1.45; font-weight: 600; will-change: transform; }
+        .prompter-track.mirrored { transform: scaleX(-1); }
+        .prompter-footer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #27272A; background: #09090B; }
+        .p-btn { background: #18181B; border: 1px solid #27272A; color: #FAFAFA; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .p-btn.primary { background: #FAFAFA; color: #09090B; border-color: #FAFAFA; font-weight: 600; flex: 1; }
 
-        /* Paywall Modal */
-        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
-        .modal-bg.open { display: flex; }
-        .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; width: 100%; max-width: 400px; padding: 20px; }
-        .hidden { display: none; }
+        /* Modal */
+        .modal-wrap { position: fixed; inset: 0; background: rgba(9, 9, 11, 0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
+        .modal-wrap.open { display: flex; }
+        .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 380px; padding: 20px; }
     </style>
 </head>
 <body>
-    <div class="topbar">
-        <div class="logo"><span class="logo-dot"></span> REEL<span>CUT</span></div>
-        <div class="credits-badge" onclick="openPaywall()">FREE: <strong id="creditsCount">2/2</strong> • PRO</div>
+    <div class="nav">
+        <div class="brand">reelcut.</div>
+        <div class="plan-pill" onclick="openPaywall()">Осталось: <span id="creditsCount">2 из 2</span></div>
     </div>
 
-    <div class="box">
-        <span class="box-label">1. Выберите тематику блога или бизнеса</span>
-        <div class="chips" id="nicheChips">
-            <div class="chip active" onclick="selectChip('niche', 'Бизнес и эксперты', this)">Бизнес / Эксперты</div>
-            <div class="chip" onclick="selectChip('niche', 'Авто и детейлинг', this)">Авто / Детейлинг</div>
-            <div class="chip" onclick="selectChip('niche', 'Товарка и бренды', this)">Товарка / Бренды</div>
-            <div class="chip" onclick="selectChip('niche', 'Ремонт и дизайн', this)">Ремонт / Дизайн</div>
-            <div class="chip" onclick="selectChip('niche', 'Фитнес и лайфстайл', this)">Фитнес / Лайф</div>
+    <div class="group">
+        <label class="group-label">Ниша</label>
+        <div class="pills" id="nichePills">
+            <div class="pill active" onclick="pick('niche', 'Эксперты и услуги', this)">Эксперты и услуги</div>
+            <div class="pill" onclick="pick('niche', 'Автобизнес', this)">Автобизнес</div>
+            <div class="pill" onclick="pick('niche', 'Товарные бренды', this)">Товарка и бренды</div>
+            <div class="pill" onclick="pick('niche', 'Недвижимость и ремонт', this)">Ремонт и дизайн</div>
+            <div class="pill" onclick="pick('niche', 'Спорт и лайфстайл', this)">Спорт и лайфстайл</div>
         </div>
     </div>
 
-    <div class="box">
-        <span class="box-label">2. Цель ролика</span>
-        <div class="chips" id="goalChips">
-            <div class="chip active" onclick="selectChip('goal', 'Вирусные охваты', this)">Охваты (Залет в топ)</div>
-            <div class="chip" onclick="selectChip('goal', 'Заявки и продажи', this)">Продажа услуги</div>
-            <div class="chip" onclick="selectChip('goal', 'Лояльность и доверие', this)">Экспертность</div>
+    <div class="group">
+        <label class="group-label">Формат ролика</label>
+        <div class="pills" id="goalPills">
+            <div class="pill active" onclick="pick('goal', 'На охваты', this)">На охваты</div>
+            <div class="pill" onclick="pick('goal', 'На заявку', this)">На заявку</div>
+            <div class="pill" onclick="pick('goal', 'Разбор ошибки', this)">Разбор ошибки</div>
         </div>
     </div>
 
-    <div class="box">
-        <span class="box-label">3. О чем хотите снять (необязательно)</span>
-        <input type="text" class="topic-input" id="customTopic" placeholder="Например: как выбрать авто из Кореи и не попасть на хлам">
+    <div class="group">
+        <label class="group-label">Тема или тезис (если есть)</label>
+        <input type="text" class="input-field" id="topicInput" placeholder="Например: 3 ошибки при покупке авто с пробегом">
     </div>
 
-    <button class="gen-btn" id="generateBtn" onclick="generateScript()">Собрать раскадровку (1 кредит)</button>
+    <button class="btn-main" id="genBtn" onclick="buildScript()">Собрать сценарий</button>
 
-    <div class="box" id="resultBox">
-        <div class="script-header">
-            <span class="script-tag" id="scriptTitle">Сценарий • Охваты</span>
-            <span class="duration-tag">REC 00:22</span>
+    <div class="divider"></div>
+
+    <div id="outputArea">
+        <div class="result-head">
+            <span class="result-title" id="resHeading">Эксперты и услуги · На охваты</span>
+            <span class="time-badge">~22 сек</span>
         </div>
 
-        <div id="scenesContainer"></div>
+        <div id="cardsList"></div>
 
-        <div class="action-row">
-            <button class="btn-outline" onclick="copyScript()">Копировать текст</button>
-            <button class="btn-rec" onclick="openPrompter()">Запустить суфлер</button>
-        </div>
-    </div>
-
-    <div class="prompter" id="prompterOverlay">
-        <div class="prompter-top">
-            <span style="font-size:12px; font-weight:800; color:var(--accent); letter-spacing:0.05em;">TELEPROMPTER LIVE</span>
-            <button class="btn-outline" style="padding:6px 10px;" onclick="closePrompter()">Закрыть</button>
-        </div>
-        <div class="prompter-guide"></div>
-        <div class="prompter-scroll" id="prompterText"></div>
-        <div class="prompter-controls">
-            <button class="btn-outline" style="flex:1;" id="playPauseBtn" onclick="toggleScroll()">Старт прокрутки</button>
-            <button class="btn-outline" onclick="changeSpeed()" id="speedBtn">Скорость: 1x</button>
+        <div class="bar-actions">
+            <button class="btn-ghost" id="copyBtn" onclick="copyText()">Скопировать</button>
+            <button class="btn-main" onclick="openPrompter()">Открыть суфлер</button>
         </div>
     </div>
 
-    <div class="modal-bg" id="paywallModal" onclick="closePaywall(event)">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <div style="font-size:16px; font-weight:800; margin-bottom:6px; color:var(--accent);">REELCUT PRO</div>
-            <div style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:14px;">
-                Бесплатный лимит на сегодня исчерпан. Откройте полный доступ к студии продакшена:
-                <br><br>
-                • Безлимитная генерация сценариев под любую нишу<br>
-                • Доступ к закрытой базе хуков с удержанием 80%+<br>
-                • Режим телесуфлера без ограничений
+    <div class="prompter" id="prompterModal">
+        <div class="prompter-bar">
+            <span style="font-size:13px; font-weight:600; color:#A1A1AA;">Суфлер</span>
+            <div style="display:flex; gap:6px;">
+                <button class="p-btn" onclick="resizeFont(-3)">A-</button>
+                <button class="p-btn" onclick="resizeFont(3)">A+</button>
+                <button class="p-btn" id="mirrorBtn" onclick="toggleMirror()">Зеркало</button>
+                <button class="p-btn" onclick="closePrompter()">✕</button>
             </div>
-            <button class="gen-btn" style="margin-bottom:8px;" onclick="buyPro()">Активировать за 150 Telegram Stars</button>
-            <button class="btn-outline" style="width:100%;" onclick="closePaywall()">Закрыть</button>
+        </div>
+        <div class="prompter-stage" id="prompterStage">
+            <div class="focus-line"></div>
+            <div class="prompter-track" id="prompterTrack"></div>
+        </div>
+        <div class="prompter-footer">
+            <button class="p-btn primary" id="togglePlayBtn" onclick="togglePlay()">Старт</button>
+            <button class="p-btn" id="speedLabel" onclick="nextSpeed()">1.0x</button>
+            <button class="p-btn" onclick="resetScroll()">В начало</button>
+        </div>
+    </div>
+
+    <div class="modal-wrap" id="paywallWrap" onclick="closePaywall(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div style="font-size:16px; font-weight:700; margin-bottom:6px;">Лимит бесплатных сценариев</div>
+            <div style="font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:16px;">
+                Вы использовали 2 бесплатные генерации. Подключите полный доступ, чтобы собирать сценарии без ограничений и пользоваться суфлером в любое время.
+            </div>
+            <button class="btn-main" style="margin-bottom:8px;" onclick="unlockPro()">Открыть за 150 Stars</button>
+            <button class="btn-ghost" style="width:100%;" onclick="closePaywall()">Закрыть</button>
         </div>
     </div>
     <script>
-        if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.expand();
-        }
-
-        let state = {
-            niche: 'Бизнес и эксперты',
-            goal: 'Вирусные охваты',
+        let appState = {
+            niche: 'Эксперты и услуги',
+            goal: 'На охваты',
             credits: 2,
-            isPro: false
+            pro: false
         };
 
-        const scriptBank = {
-            'Бизнес и эксперты': [
-                { tc: '00:00 — 00:03', act: 'Крупный план, резкий жест рукой в камеру', txt: 'Перестаньте продавать свои услуги через скучные прайсы — именно поэтому у вас покупают только те, кто ищет подешевле.' },
-                { tc: '00:03 — 00:14', act: 'Смена ракурса на средний план, показ примера на экране', txt: 'Клиент покупает не часы вашей работы, а скорость решения своей головной боли. Покажите ему готовый результат за 15 секунд до того, как назовете цену.' },
-                { tc: '00:14 — 00:22', act: 'Уверенный взгляд в объектив, субтитры по центру', txt: 'Сохраните этот разбор, чтобы не сливать заявки, и подпишитесь — в профиле еще больше рабочих связок.' }
+        const templates = {
+            'Эксперты и услуги': [
+                { part: '01 · Хук (0:00–0:03)', note: 'Крупный план, прямой взгляд в камеру', line: 'Перестаньте объяснять клиенту, как устроена ваша работа изнутри — именно из-за этого у вас спрашивают цену и пропадают.' },
+                { part: '02 · Суть (0:03–0:15)', note: 'Смена ракурса или показ результата на экране', line: 'Человеку не нужен сложный процесс, ему нужен понятный итог и сроки. Покажите до и после за первые десять секунд, а детали оставьте на созвон.' },
+                { part: '03 · Финал (0:15–0:22)', note: 'Спокойный тон, призыв к действию', line: 'Сохраните, чтобы не терять заявки, и подпишитесь — в профиле разбираю такие связки каждый день.' }
             ],
-            'Авто и детейлинг': [
-                { tc: '00:00 — 00:03', act: 'Камера резко приближается к кузову/колесу авто', txt: 'Вот три признака того, что эту машину скрутили минимум на сто тысяч пробега, даже если салон блестит как новый.' },
-                { tc: '00:03 — 00:15', act: 'Быстрая склейка: руль, педали, болты крыла', txt: 'Первое — боковая поддержка водительского кресла. Второе — пескоструй на кромке лобового стекла. И третье — дата выпуска на ремнях безопасности.' },
-                { tc: '00:15 — 00:22', act: 'Крупный план лица на фоне авто', txt: 'Не покупайте авто вслепую — напишите в директ слово ПРОВЕРКА, и я скину чек-лист осмотра перед покупкой.' }
+            'Автобизнес': [
+                { part: '01 · Хук (0:00–0:03)', note: 'Камера резко переводится на деталь кузова или салона', line: 'Три детали в салоне, которые сразу выдают реальный пробег за двести тысяч, даже если руль перешили вчера.' },
+                { part: '02 · Суть (0:03–0:15)', note: 'Три коротких кадра по 3 секунды на каждую деталь', line: 'Первое — просиженная боковина водительского кресла. Второе — пескоструй на фаре и кромке капота. Третье — дата выпуска на ремне безопасности.' },
+                { part: '03 · Финал (0:15–0:22)', note: 'Крупный план на фоне автомобиля', line: 'Не берите машину вслепую — напишите в личные сообщения слово ОСМОТР, и я скину полный чек-лист проверки.' }
             ],
-            'Товарка и бренды': [
-                { tc: '00:00 — 00:03', act: 'Бросок товара на стол крупным планом, звук удара', txt: 'Почему этот товар за две тысячи рублей разбирают быстрее, чем раскрученные бренды в три раза дороже?' },
-                { tc: '00:03 — 00:15', act: 'Демонстрация главной функции в действии без склеек', txt: 'Вся фишка в одной детали, на которой экономят остальные производители. Посмотрите, как это работает в реальных условиях без монтажа.' },
-                { tc: '00:15 — 00:22', act: 'Указание пальцем вниз на описание/ссылку', txt: 'Забрали последнюю партию на склад — забирайте по ссылке в шапке профиля, пока не разобрали размеры.' }
+            'Товарные бренды': [
+                { part: '01 · Хук (0:00–0:03)', note: 'Предмет крупным планом в руках или на столе', line: 'Почему эту вещь за две тысячи рублей забирают быстрее, чем раскрученные аналоги в три раза дороже?' },
+                { part: '02 · Суть (0:03–0:15)', note: 'Демонстрация главной функции в реальном времени', line: 'Вся разница в одной мелочи, на которой обычно экономят. Посмотрите, как она отрабатывает в повседневном использовании без склеек.' },
+                { part: '03 · Финал (0:15–0:22)', note: 'Показ упаковки или цвета в наличии', line: 'Свежая партия уже на складе — ссылка на заказ в шапке профиля, пока остались ходовые размеры.' }
             ],
-            'Ремонт и дизайн': [
-                { tc: '00:00 — 00:03', act: 'Камера показывает стык плитки или угла стены впритык', txt: 'Одна ошибка на этапе черновых работ, которая заставит вас переделывать весь санузел через полгода.' },
-                { tc: '00:03 — 00:15', act: 'Переход на общий план готового объекта', txt: 'Многие бригады экономят на гидроизоляции стыков и правильной геометрии углов под 90 градусов. В итоге мебель не встает вплотную, а в углах появляется грибок.' },
-                { tc: '00:15 — 00:22', act: 'Прораб/дизайнер с рулеткой или планом в руках', txt: 'Хотите заранее знать точную смету без скрытых доплат? Заберите расчет стоимости по ссылке в профиле.' }
+            'Недвижимость и ремонт': [
+                { part: '01 · Хук (0:00–0:03)', note: 'Камера показывает стык плитки или угол стены вблизи', line: 'Одна ошибка на черновой отделке, из-за которой через полгода придется заново вскрывать весь санузел.' },
+                { part: '02 · Суть (0:03–0:15)', note: 'Переход на общий план готовой комнаты', line: 'Когда экономят на гидроизоляции мокрых зон и не выводят углы под девяносто градусов, мебель не встает вплотную, а в швах появляется сырость.' },
+                { part: '03 · Финал (0:15–0:22)', note: 'Кадр на объекте с планом в руках', line: 'Чтобы заранее понимать точный бюджет без скрытых доплат, заберите расчет сметы по ссылке в профиле.' }
             ],
-            'Фитнес и лайфстайл': [
-                { tc: '00:00 — 00:03', act: 'Резкий старт движения в зале или на улице', txt: 'Вы тратите по два часа в зале впустую, если делаете это упражнение с такой техникой.' },
-                { tc: '00:03 — 00:15', act: 'Показ «неправильно / правильно» с красной и зеленой галочкой', txt: 'Вся нагрузка уходит в поясницу вместо целевой мышцы. Просто уберите инерцию в нижней точке и задержитесь на одну секунду.' },
-                { tc: '00:15 — 00:22', act: 'Короткий кивок в камеру', txt: 'Забирайте в закладки и проверьте на следующей тренировке — разница почувствуется с первого подхода.' }
+            'Спорт и лайфстайл': [
+                { part: '01 · Хук (0:00–0:03)', note: 'Начало подхода в зале, резкое движение', line: 'Вы тратите по полтора часа на тренировку впустую, если делаете это движение с такой амплитудой.' },
+                { part: '02 · Суть (0:03–0:15)', note: 'Сравнение техники: как делают обычно и как нужно', line: 'Вся нагрузка уходит в суставы и поясницу вместо целевой мышцы. Уберите рывок в нижней точке и сделайте паузу на одну секунду.' },
+                { part: '03 · Финал (0:15–0:22)', note: 'Короткий кадр после подхода', line: 'Сохраняйте и попробуйте на следующей тренировке — разница ощущается с первого раза.' }
             ]
         };
 
-        let currentScenes = [];
-        let scrollInterval = null;
-        let scrollSpeed = 1;
+        let activeList = [];
+        let isPlaying = false;
+        let scrollY = 0;
+        let speedMultiplier = 1;
+        let fontSize = 28;
+        let isMirrored = false;
+        let rafId = null;
 
-        function selectChip(type, val, el) {
-            state[type] = val;
-            el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        function pick(key, val, el) {
+            appState[key] = val;
+            el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
             el.classList.add('active');
         }
 
-        function updateCreditsUI() {
+        function refreshCredits() {
             const el = document.getElementById('creditsCount');
-            el.innerText = state.isPro ? 'UNLIMITED' : `${state.credits}/2`;
+            el.innerText = appState.pro ? 'Безлимит' : `${appState.credits} из 2`;
         }
 
-        function renderScenes(scenes, topicText) {
-            currentScenes = scenes;
-            document.getElementById('scriptTitle').innerText = `${state.niche} • ${state.goal}`;
-            const container = document.getElementById('scenesContainer');
-            container.innerHTML = scenes.map((s, idx) => `
-                <div class="scene ${idx === 0 ? 'hook' : ''}">
-                    <div class="timecode">${s.tc} ${idx === 0 ? '• ХУК УДЕРЖАНИЯ' : ''}</div>
-                    <div class="scene-action">Кадр: ${s.act}</div>
-                    <div class="scene-speech">${idx === 0 && topicText ? `«${topicText}» — ` : ''}${s.txt}</div>
+        function renderCards(list) {
+            activeList = list;
+            document.getElementById('resHeading').innerText = `${appState.niche} · ${appState.goal}`;
+            document.getElementById('cardsList').innerHTML = list.map(item => `
+                <div class="card">
+                    <div class="card-meta"><span>${item.part}</span></div>
+                    <div class="card-note">${item.note}</div>
+                    <div class="card-body">${item.line}</div>
                 </div>
             `).join('');
         }
 
-        function generateScript() {
-            if (!state.isPro && state.credits <= 0) {
+        function buildScript() {
+            if (!appState.pro && appState.credits <= 0) {
                 openPaywall();
                 return;
             }
-
-            const btn = document.getElementById('generateBtn');
+            const btn = document.getElementById('genBtn');
             btn.disabled = true;
-            btn.innerText = 'Сборка раскадровки...';
+            btn.innerText = 'Собираем...';
 
             setTimeout(() => {
-                if (!state.isPro) {
-                    state.credits--;
-                    updateCreditsUI();
+                if (!appState.pro) {
+                    appState.credits--;
+                    refreshCredits();
                 }
-
-                const topic = document.getElementById('customTopic').value.trim();
-                const baseList = scriptBank[state.niche] || scriptBank['Бизнес и эксперты'];
-                const generated = JSON.parse(JSON.stringify(baseList));
-
+                const topic = document.getElementById('topicInput').value.trim();
+                const base = JSON.parse(JSON.stringify(templates[appState.niche] || templates['Эксперты и услуги']));
                 if (topic) {
-                    generated[0].txt = `Разбираем тему «${topic}»: ${generated[0].txt.charAt(0).toLowerCase() + generated[0].txt.slice(1)}`;
+                    base[0].line = `По теме «${topic}»: ${base[0].line.charAt(0).toLowerCase() + base[0].line.slice(1)}`;
                 }
-
-                renderScenes(generated, '');
+                renderCards(base);
                 btn.disabled = false;
-                btn.innerText = 'Собрать раскадровку (1 кредит)';
-            }, 450);
+                btn.innerText = 'Собрать сценарий';
+            }, 350);
         }
 
-        function copyScript() {
-            const fullText = currentScenes.map(s => `[${s.tc}]\n${s.txt}`).join('\n\n');
-            navigator.clipboard.writeText(fullText);
-            const btn = event.target;
-            const old = btn.innerText;
-            btn.innerText = 'Скопировано';
-            setTimeout(() => btn.innerText = old, 1200);
+        function copyText() {
+            const text = activeList.map(i => `${i.part}\n${i.line}`).join('\n\n');
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = 'Готово';
+            setTimeout(() => btn.innerText = 'Скопировать', 1200);
         }
 
         function openPrompter() {
-            const textHTML = currentScenes.map(s => `<p style="margin-bottom:28px;">${s.txt}</p>`).join('');
-            const scroller = document.getElementById('prompterText');
-            scroller.innerHTML = textHTML;
-            scroller.scrollTop = 0;
-            document.getElementById('prompterOverlay').classList.add('open');
+            const track = document.getElementById('prompterTrack');
+            track.innerHTML = activeList.map(i => `<p style="margin-bottom:32px;">${i.line}</p>`).join('');
+            resetScroll();
+            document.getElementById('prompterModal').classList.add('open');
         }
 
         function closePrompter() {
-            clearInterval(scrollInterval);
-            scrollInterval = null;
-            document.getElementById('playPauseBtn').innerText = 'Старт прокрутки';
-            document.getElementById('prompterOverlay').classList.remove('open');
+            stopPlay();
+            document.getElementById('prompterModal').classList.remove('open');
         }
 
-        function toggleScroll() {
-            const btn = document.getElementById('playPauseBtn');
-            const scroller = document.getElementById('prompterText');
-            if (scrollInterval) {
-                clearInterval(scrollInterval);
-                scrollInterval = null;
-                btn.innerText = 'Продолжить';
+        function updateTransform() {
+            const track = document.getElementById('prompterTrack');
+            const scale = isMirrored ? 'scaleX(-1) ' : '';
+            track.style.transform = `${scale}translateY(-${scrollY}px)`;
+        }
+
+        function stepScroll() {
+            if (!isPlaying) return;
+            scrollY += 0.65 * speedMultiplier;
+            updateTransform();
+            rafId = requestAnimationFrame(stepScroll);
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                stopPlay();
             } else {
-                btn.innerText = 'Пауза';
-                scrollInterval = setInterval(() => {
-                    scroller.scrollTop += scrollSpeed;
-                }, 25);
+                isPlaying = true;
+                document.getElementById('togglePlayBtn').innerText = 'Пауза';
+                rafId = requestAnimationFrame(stepScroll);
             }
         }
 
-        function changeSpeed() {
-            scrollSpeed = scrollSpeed === 1 ? 2 : (scrollSpeed === 2 ? 3 : 1);
-            document.getElementById('speedBtn').innerText = `Скорость: ${scrollSpeed}x`;
+        function stopPlay() {
+            isPlaying = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            document.getElementById('togglePlayBtn').innerText = 'Старт';
+        }
+
+        function resetScroll() {
+            stopPlay();
+            scrollY = 0;
+            updateTransform();
+        }
+
+        function nextSpeed() {
+            const speeds = [0.7, 1.0, 1.4, 1.8];
+            const nextIdx = (speeds.indexOf(speedMultiplier) + 1) % speeds.length;
+            speedMultiplier = speeds[nextIdx];
+            document.getElementById('speedLabel').innerText = speedMultiplier.toFixed(1) + 'x';
+        }
+
+        function resizeFont(delta) {
+            fontSize = Math.max(18, Math.min(44, fontSize + delta));
+            document.getElementById('prompterTrack').style.fontSize = fontSize + 'px';
+        }
+
+        function toggleMirror() {
+            isMirrored = !isMirrored;
+            document.getElementById('mirrorBtn').style.borderColor = isMirrored ? '#FAFAFA' : '#27272A';
+            updateTransform();
         }
 
         function openPaywall() {
-            document.getElementById('paywallModal').classList.add('open');
+            document.getElementById('paywallWrap').classList.add('open');
         }
 
         function closePaywall(e) {
-            if (!e || e.target.id === 'paywallModal') {
-                document.getElementById('paywallModal').classList.remove('open');
+            if (!e || e.target.id === 'paywallWrap') {
+                document.getElementById('paywallWrap').classList.remove('open');
             }
         }
 
-        function buyPro() {
-            state.isPro = true;
-            updateCreditsUI();
+        function unlockPro() {
+            appState.pro = true;
+            refreshCredits();
             closePaywall();
         }
 
-        renderScenes(scriptBank['Бизнес и эксперты'], '');
+        renderCards(templates['Эксперты и услуги']);
     </script>
 </body>
 </html>
